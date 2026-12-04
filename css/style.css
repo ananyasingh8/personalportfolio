@@ -243,7 +243,7 @@ a:focus-visible {
   display: block;
   margin: 1.6rem auto 0;
   /* vh term keeps the leaf from overflowing on shorter screens */
-  width: min(88%, 23rem, 33vh);
+  width: min(88%, 23rem, 31vh);
   height: auto;
 }
 
@@ -290,8 +290,17 @@ a:focus-visible {
   transform: rotate(calc(var(--page-tilt) * -0.4));
 }
 
+/* short screens: the lists got longer, so tighten them to fit the leaf */
+@media (max-height: 820px) {
+  #page-home .current-list { font-size: 0.86rem; line-height: 1.4; }
+  #page-home .current-list li + li { margin-top: 0.35rem; }
+  #page-home .current-list + .list-heading { margin-top: 1.1rem; }
+  .home-collage { width: min(88%, 23rem, 28vh); margin-top: 1.2rem; }
+}
+
 .current-list a {
   color: var(--ink-color);
+  white-space: nowrap; /* keep "view submission →" from orphaning its arrow */
   text-decoration: none;
 }
 
